@@ -28,6 +28,6 @@ python run.py smoketest                       # 6-bucket structural fresh-clone 
 ## Read more
 
 - **Operating manual** — [`CLAUDE.md`](CLAUDE.md)
-- **Build status / changelog** — [`STATUS.md`](STATUS.md)
-- **Lessons learned** — [`LESSONSLEARNED.md`](LESSONSLEARNED.md)
+- **Build status / changelog** — [`STATUS.md`](STATUS.md) *(empty scaffold — for future users to append run entries)*
+- **Lessons learned** — [`LESSONSLEARNED.md`](LESSONSLEARNED.md) *(empty scaffold — for future users to log non-obvious fixes)*
 - **Canonical schema** — [`config/CBRN_Database_Mapping.json`](config/CBRN_Database_Mapping.json)

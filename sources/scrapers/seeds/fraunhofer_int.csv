@@ -1,0 +1,8 @@
+url,note
+# Fraunhofer INT project URLs.  int.fraunhofer.de redirects away to a
+# different institute, so listing-crawl is unreliable.
+# One per line, # comments OK.  Format: <url>,<short human note>
+# Find INT projects via https://www.int.fraunhofer.de (use a real browser
+# to follow redirects and copy the canonical project URLs).
+# Until populated, the fraunhofer_int scraper will report "empty seed file"
+# and contribute zero records — this is expected, not a build failure.

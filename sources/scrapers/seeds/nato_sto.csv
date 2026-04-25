@@ -1,0 +1,6 @@
+url,note
+# NATO STO activity / ATAS URLs the WAF blocks unattended discovery for.
+# One per line, # comments OK.  Format: <url>,<short human note>
+# Find activities at https://www.sto.nato.int (use a real browser; copy URLs).
+# Until populated, the nato_sto scraper will report "empty seed file" and
+# contribute zero records — this is expected, not a build failure.

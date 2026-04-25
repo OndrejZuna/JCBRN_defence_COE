@@ -1,0 +1,7 @@
+url,note
+# Paste one EDA activity/project page URL per line (comment rows starting with #).
+# Example:
+# https://eda.europa.eu/what-we-do/activities/activities-search/CBRN-protection-of-critical-energy-infrastructure,example CBRN project
+# The scraper fetches each URL, extracts og:title + og:description + date, and
+# emits one raw record per row. EDA's activities-search page is fully JS-rendered
+# (see LESSONLEARNED.md), so this seed-list pattern is the v1 workaround.

@@ -1,0 +1,8 @@
+url,note
+# DSTG (Australia) project URLs.  Their previous listing landing page
+# returns HTTP 404; until DSTG republishes a stable listing path,
+# curate URLs here.
+# One per line, # comments OK.  Format: <url>,<short human note>
+# Find programs at https://www.dst.defence.gov.au (use a real browser).
+# Until populated, the dstg scraper will report "empty seed file" and
+# contribute zero records — this is expected, not a build failure.

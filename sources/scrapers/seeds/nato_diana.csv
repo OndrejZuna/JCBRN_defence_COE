@@ -1,0 +1,6 @@
+url,note
+# NATO DIANA challenge / cohort URLs (WAF-blocked for unattended clients).
+# One per line, # comments OK.  Format: <url>,<short human note>
+# Find challenges at https://www.diana.nato.int (use a real browser).
+# Until populated, the nato_diana scraper will report "empty seed file" and
+# contribute zero records — this is expected, not a build failure.

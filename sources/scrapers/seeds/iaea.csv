@@ -1,0 +1,6 @@
+url,note
+# IAEA CRP URLs the keyword filter would miss. One per line, # comments OK.
+# Listing: https://www.iaea.org/projects/coordinated-research-projects (paginated).
+# Note: detail pages are AWS-WAF captcha-gated; only title + code + date will land.
+# Examples:
+# https://www.iaea.org/projects/crp/j02018,Nuclear Security Implications of UAS

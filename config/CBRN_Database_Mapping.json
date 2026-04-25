@@ -1,0 +1,479 @@
+{
+  "workbook": {
+    "source_file": "Copy of CBRN_Project_Database_Template.xlsx",
+    "purpose": "CBRN project / activity / challenge / grant tracking database template",
+    "mapping_generated": "2026-04-20",
+    "mapping_revision": 2,
+    "sheets": ["Projects_Register", "Instructions", "Lookups", "Documents_Outputs"],
+    "priority_tier_color_map": {
+      "mandatory": ["FF2E75B6", "FF1F4E78"],
+      "recommended": ["FF548235"],
+      "optional": ["FFA6A6A6"]
+    },
+    "global_rules": [
+      "One row per project / activity / challenge / grant in Projects_Register.",
+      "Always use dropdown values when a lookup list exists for the field.",
+      "Only one primary CBRN domain and one primary supported capability per project.",
+      "Blue headers = mandatory, green = recommended, grey = optional/analyst fields.",
+      "Dates use Excel date format (ISO YYYY-MM-DD recommended).",
+      "TRL values (if column added) are integers 1-9.",
+      "Keep Website_or_Source_URL and Last_Validated_Date current so the register stays auditable.",
+      "Use Documents_Outputs for every traceability link, publication, factsheet, event or project page.",
+      "Fill mandatory (blue) columns first; never leave a blue cell blank."
+    ]
+  },
+
+  "sheets": {
+    "Projects_Register": {
+      "description": "Master register. One row per project/activity/challenge/grant. 29 columns, A1:AC.",
+      "record_id_pattern": "CBRN-0001, CBRN-0002, ... (sequential, zero-padded to 4 digits)",
+      "columns": [
+        {
+          "col": "A", "name": "Record_ID", "tier": "mandatory", "type": "string",
+          "description": "Unique record identifier for this project row. Must be unique across the register.",
+          "format": "CBRN-#### (e.g. CBRN-0001)",
+          "lookup": null,
+          "example": "CBRN-0001",
+          "agent_guidance": "Auto-generate next sequential ID by scanning existing Record_ID column; pad to 4 digits."
+        },
+        {
+          "col": "B", "name": "Project_Title", "tier": "mandatory", "type": "string",
+          "description": "Full official project title as published by the source organisation.",
+          "format": "Free text, exact as published.",
+          "lookup": null,
+          "example": "Portable Integrated CBRN Sensor Fusion Suite",
+          "agent_guidance": "Take verbatim from official source (call text, project page, grant record). Do not paraphrase."
+        },
+        {
+          "col": "C", "name": "Acronym", "tier": "recommended", "type": "string",
+          "description": "Project acronym or short code if one exists.",
+          "format": "Uppercase acronym.",
+          "lookup": null,
+          "example": "PICSFS",
+          "agent_guidance": "Leave blank if no official acronym exists. Do not invent."
+        },
+        {
+          "col": "D", "name": "Organisation", "tier": "mandatory", "type": "enum",
+          "description": "Top-level sponsoring/owning organisation running the project.",
+          "lookup": "Organisation_List",
+          "example": "NATO STO",
+          "agent_guidance": "Use exact value from Organisation_List. If unsure, pick 'Other' and clarify in Notes."
+        },
+        {
+          "col": "E", "name": "Programme", "tier": "mandatory", "type": "enum",
+          "description": "Programme under which the project sits.",
+          "lookup": "Programme_List",
+          "example": "STO CPoW",
+          "agent_guidance": "Must align with Organisation (e.g. NATO STO -> STO CPoW, European Commission -> Horizon Europe)."
+        },
+        {
+          "col": "F", "name": "Subprogramme_or_Scheme", "tier": "recommended", "type": "string",
+          "description": "Sub-programme, call scheme, panel, or funding line.",
+          "format": "Free text (e.g. 'SET / RTG', 'HORIZON-CL3-2024-DRS', 'DIANA Challenge 2025').",
+          "lookup": null,
+          "example": "SET / RTG",
+          "agent_guidance": "Copy the sub-identifier used by the source (STO panel code, Horizon call ID, etc.)."
+        },
+        {
+          "col": "G", "name": "Project_Type", "tier": "recommended", "type": "enum",
+          "description": "Nature of the project activity.",
+          "lookup": "Project_Type_List",
+          "example": "Technology development",
+          "agent_guidance": "Pick the single best-fit type. If multiple apply, choose the dominant one."
+        },
+        {
+          "col": "H", "name": "Project_Summary", "tier": "mandatory", "type": "string",
+          "description": "Concise 1-3 sentence summary of what the project does.",
+          "format": "Free text, 200-400 chars recommended.",
+          "lookup": null,
+          "example": "Development and evaluation of a deployable sensor fusion approach for CBRN detection and identification.",
+          "agent_guidance": "Paraphrase from the source abstract. Neutral, factual, no marketing language."
+        },
+        {
+          "col": "I", "name": "Objective", "tier": "recommended", "type": "string",
+          "description": "Intended operational/technical outcome of the project.",
+          "format": "Free text, one sentence.",
+          "lookup": null,
+          "example": "Improve operational detection and interoperable reporting for deployed CBRN teams.",
+          "agent_guidance": "State the end-user impact, not the activity."
+        },
+        {
+          "col": "J", "name": "CBRN_Domain_Primary", "tier": "mandatory", "type": "enum",
+          "description": "Primary CBRN domain the project addresses. Exactly one.",
+          "lookup": "CBRN_Domain_List",
+          "example": "Multi-CBRN",
+          "agent_guidance": "Use 'Multi-CBRN' if the project spans C/B/R/N equally. Use 'Enabling' for cross-cutting tooling (AI, decision support)."
+        },
+        {
+          "col": "K", "name": "CBRN_Domain_Secondary", "tier": "optional", "type": "enum",
+          "description": "Secondary CBRN domain, if applicable.",
+          "lookup": "CBRN_Domain_List",
+          "example": "Radiological",
+          "agent_guidance": "Leave blank if project is single-domain."
+        },
+        {
+          "col": "L", "name": "Theme_1", "tier": "recommended", "type": "enum",
+          "description": "Primary thematic focus.",
+          "lookup": "Theme_List",
+          "example": "Detection",
+          "agent_guidance": "Pick the most direct technical theme. Do not duplicate Supported_Capability_Primary."
+        },
+        {
+          "col": "M", "name": "Theme_2", "tier": "optional", "type": "enum",
+          "description": "Secondary thematic focus.",
+          "lookup": "Theme_List",
+          "example": "Interoperability",
+          "agent_guidance": "Only fill if clearly relevant."
+        },
+        {
+          "col": "N", "name": "Supported_Capability_Primary", "tier": "mandatory", "type": "enum",
+          "description": "Primary operational capability this project supports. Exactly one.",
+          "lookup": "Supported_Capability_List",
+          "example": "CBRN detection and identification",
+          "agent_guidance": "Capabilities are operational outcomes, not technologies. Map from themes via: Detection->'CBRN detection and identification', Biosurveillance->'Biological surveillance and early warning', etc."
+        },
+        {
+          "col": "O", "name": "Supported_Capability_Secondary", "tier": "optional", "type": "enum",
+          "description": "Secondary operational capability.",
+          "lookup": "Supported_Capability_List",
+          "example": "Interoperable CBRN reporting",
+          "agent_guidance": "Leave blank when the project has a single capability outcome."
+        },
+        {
+          "col": "P", "name": "DOTMLPFI_Relevance", "tier": "recommended", "type": "enum_multi",
+          "description": "DOTMLPFI pillars the project impacts. Single letter or comma-separated letters.",
+          "lookup": "DOTMLPFI_List",
+          "allowed_letters": {"D":"Doctrine","O":"Organization","T":"Training","M":"Materiel","L":"Leadership and Education","P":"Personnel","F":"Facilities","I":"Interoperability"},
+          "format": "Comma-separated uppercase letters with no spaces (e.g. 'M,T,I').",
+          "example": "M,T,I",
+          "agent_guidance": "Default to 'M' for pure materiel/tech projects, add 'T' for training, 'I' for interoperability/standardisation, 'D' for doctrine-linked."
+        },
+        {
+          "col": "Q", "name": "Status", "tier": "mandatory", "type": "enum",
+          "description": "Current lifecycle status of the project.",
+          "lookup": "Status_List",
+          "example": "Ongoing",
+          "agent_guidance": "Map source states: call open->'Open Call', selected but not started->'Selected', active->'Ongoing', DIANA stages->'Phase 1'/'Phase 2', finished->'Completed', discontinued->'Suspended'."
+        },
+        {
+          "col": "R", "name": "Start_Date", "tier": "recommended", "type": "date",
+          "description": "Project start date.",
+          "format": "YYYY-MM-DD (Excel date).",
+          "lookup": null,
+          "example": "2025-01-01",
+          "agent_guidance": "If only a year is known, use YYYY-01-01 and note ambiguity in Notes."
+        },
+        {
+          "col": "S", "name": "End_Date", "tier": "recommended", "type": "date",
+          "description": "Planned or actual project end date.",
+          "format": "YYYY-MM-DD (Excel date).",
+          "lookup": null,
+          "example": "2027-12-31",
+          "agent_guidance": "Use planned end date if ongoing; actual if completed."
+        },
+        {
+          "col": "T", "name": "Funding_Model", "tier": "recommended", "type": "enum",
+          "description": "How the project is funded.",
+          "lookup": "Funding_Model_List",
+          "example": "In-kind",
+          "agent_guidance": "STO RTGs are typically 'In-kind'. Horizon Europe is 'Grant'. EDA Cat B is 'Co-funded'. Use 'Unknown' if not disclosed."
+        },
+        {
+          "col": "U", "name": "Funding_Amount", "tier": "optional", "type": "number",
+          "description": "Total project budget in EUR (or native currency noted in Notes).",
+          "format": "Integer or decimal, no currency symbol. Thousands separator optional.",
+          "lookup": null,
+          "example": 1500000,
+          "agent_guidance": "Leave blank if not publicly disclosed. Specify currency in Notes if not EUR."
+        },
+        {
+          "col": "V", "name": "Lead_Organisation/Country", "tier": "mandatory", "type": "string",
+          "description": "Coordinating organisation and country of the lead.",
+          "format": "'Organisation name (Country ISO-alpha-3 or full name)'.",
+          "lookup": null,
+          "example": "Institute A (CZE)",
+          "agent_guidance": "Use the coordinator/lead nation exactly as listed in the source. Put country in parentheses."
+        },
+        {
+          "col": "W", "name": "Other_Participants_Short", "tier": "optional", "type": "string",
+          "description": "Semicolon-separated short list of other participants.",
+          "format": "'Name1; Name2; Name3' - short names, no roles.",
+          "lookup": null,
+          "example": "Institute A; Company B; Lab C",
+          "agent_guidance": "Keep concise - use short names. Full list of participants belongs in a separate Documents_Outputs record if available."
+        },
+        {
+          "col": "X", "name": "Operational_Domain", "tier": "recommended", "type": "enum",
+          "description": "Operational user community the project serves.",
+          "lookup": "Operational_Domain_List",
+          "example": "Military",
+          "agent_guidance": "Use 'Cross-domain' if the project serves multiple communities (e.g. military + civil protection)."
+        },
+        {
+          "col": "Y", "name": "Classification_Level", "tier": "recommended", "type": "enum",
+          "description": "Classification of the project record itself (not the project content).",
+          "lookup": "Classification_List",
+          "example": "Public",
+          "agent_guidance": "If you can find project information via open OSINT, classify the record as 'Public'."
+        },
+        {
+          "col": "Z", "name": "Public_Visibility", "tier": "recommended", "type": "enum",
+          "description": "Whether the project has a public-facing presence.",
+          "lookup": "YesNo_List",
+          "example": "Yes",
+          "agent_guidance": "'Yes' if at least one public URL exists (project page, press release, factsheet)."
+        },
+        {
+          "col": "AA", "name": "Website_or_Source_URL", "tier": "recommended", "type": "url",
+          "description": "Primary authoritative URL for the project.",
+          "format": "https://...",
+          "lookup": null,
+          "example": "https://example.org/project",
+          "agent_guidance": "Prefer the official project page; fallback to the funding body's grant record. This URL must resolve on Last_Validated_Date."
+        },
+        {
+          "col": "AB", "name": "Last_Validated_Date", "tier": "mandatory", "type": "date",
+          "description": "Date the record was last verified against source.",
+          "format": "YYYY-MM-DD.",
+          "lookup": null,
+          "example": "2026-04-16",
+          "agent_guidance": "Set to today's date whenever you verify or update the record. Must never be in the future."
+        },
+        {
+          "col": "AC", "name": "Notes", "tier": "optional", "type": "string",
+          "description": "Free-text analyst notes: linkages, caveats, data-quality flags.",
+          "lookup": null,
+          "example": "Potential linkage to deployable team training and standardized reporting.",
+          "agent_guidance": "Record ambiguities, currency conversions, missing-data flags, and cross-references to other Record_IDs."
+        }
+      ]
+    },
+
+    "Documents_Outputs": {
+      "description": "Supporting documents, outputs, publications, and events linked to projects. All 11 headers are styled as mandatory blue in this sheet.",
+      "record_id_pattern": "DOC-0001, DOC-0002, ...",
+      "columns": [
+        {
+          "col": "A", "name": "Doc_Record_ID", "tier": "mandatory", "type": "string",
+          "description": "Unique document record identifier.",
+          "format": "DOC-#### (e.g. DOC-0001).",
+          "lookup": null,
+          "example": "DOC-0001",
+          "agent_guidance": "Auto-generate sequentially, zero-padded to 4 digits."
+        },
+        {
+          "col": "B", "name": "Project_Record_ID", "tier": "mandatory", "type": "foreign_key",
+          "description": "Foreign key to Projects_Register.Record_ID.",
+          "format": "CBRN-####",
+          "lookup": "Projects_Register.Record_ID",
+          "example": "CBRN-0001",
+          "agent_guidance": "Must match an existing row in Projects_Register. One project may have many document rows."
+        },
+        {
+          "col": "C", "name": "Record_Type", "tier": "mandatory", "type": "enum",
+          "description": "Category of this record.",
+          "lookup": "Record_Type_List",
+          "example": "Project page",
+          "agent_guidance": "'Source document' for the primary justification of the project row; others are enrichment."
+        },
+        {
+          "col": "D", "name": "Title", "tier": "mandatory", "type": "string",
+          "description": "Title of the document/output/event.",
+          "lookup": null,
+          "example": "Portable Integrated CBRN Sensor Fusion Suite",
+          "agent_guidance": "Verbatim. For a project page, reuse the project title."
+        },
+        {
+          "col": "E", "name": "Document_or_Output_Type", "tier": "mandatory", "type": "enum",
+          "description": "Specific artifact type.",
+          "lookup": "Document_or_Output_Type_List",
+          "example": "Project page",
+          "agent_guidance": "Record_Type is the high-level bucket; this field is the specific artifact form."
+        },
+        {
+          "col": "F", "name": "Publication_or_Event_Date", "tier": "mandatory", "type": "date",
+          "description": "Publication date for docs, event date for exercises/workshops.",
+          "format": "YYYY-MM-DD",
+          "lookup": null,
+          "example": "2026-04-16",
+          "agent_guidance": "If no date is visible, use the access/retrieval date and note in Notes."
+        },
+        {
+          "col": "G", "name": "Source_Organisation", "tier": "mandatory", "type": "string",
+          "description": "Organisation that produced/hosts the document or event.",
+          "lookup": "Organisation_List (preferred but free text allowed)",
+          "example": "NATO STO",
+          "agent_guidance": "Prefer values from Organisation_List; free text if the publisher is not listed."
+        },
+        {
+          "col": "H", "name": "URL", "tier": "mandatory", "type": "url",
+          "description": "Direct URL to the document/output/event.",
+          "format": "https://...",
+          "lookup": null,
+          "example": "https://example.org/project",
+          "agent_guidance": "Deep link preferred (not a homepage). Must resolve when added."
+        },
+        {
+          "col": "I", "name": "Access_Level", "tier": "mandatory", "type": "enum",
+          "description": "Who can access the document/output.",
+          "lookup": "Classification_List",
+          "example": "Public",
+          "agent_guidance": "'Public' if freely accessible without login; 'Restricted' for gated repositories."
+        },
+        {
+          "col": "J", "name": "Reference_Code", "tier": "mandatory", "type": "string",
+          "description": "Source-native identifier (e.g. STO panel code, CORDIS ID, DOI, grant number).",
+          "lookup": null,
+          "example": "SET-XXX",
+          "agent_guidance": "Use DOI for publications, CORDIS Grant ID for Horizon Europe, STO activity code for NATO STO."
+        },
+        {
+          "col": "K", "name": "Notes", "tier": "mandatory", "type": "string",
+          "description": "Free-text context about this source record.",
+          "lookup": null,
+          "example": "Primary public-facing source record",
+          "agent_guidance": "Flag which Projects_Register field this source primarily supports (e.g. 'Used to justify Funding_Amount and Status')."
+        }
+      ]
+    },
+
+    "Instructions": {
+      "description": "Usage notes. Read-only for the agent.",
+      "parsed_rules": [
+        "Start in Projects_Register. Add one row per project/activity/challenge/grant.",
+        "Use dropdowns wherever available to keep values consistent.",
+        "Enter only one primary CBRN domain and one primary supported capability per project.",
+        "Use Documents_Outputs to store traceability links, publications, factsheets, events, or project pages.",
+        "Blue headers are mandatory, green are recommended, grey are optional/analyst fields.",
+        "Dates should use your normal Excel date format. TRL values should be whole numbers from 1 to 9.",
+        "Keep source links and validation dates current so the register remains auditable."
+      ],
+      "template_inconsistency_notes": [
+        "Instructions reference TRL 1-9 but no TRL column currently exists in Projects_Register.",
+        "Instructions are numbered 1,2,3,6,7,8,9 - steps 4 and 5 are missing from the source template."
+      ]
+    },
+
+    "Lookups": {
+      "description": "Reference dropdown values. Read-only for the agent; see workbook.lookups for parsed content. Schema: columns A=Lookup_Name, B=Value, C=Optional_Description (currently only populated for DOTMLPFI_List letter-to-name mapping).",
+      "columns": [
+        {"col": "A", "name": "Lookup_Name", "type": "string"},
+        {"col": "B", "name": "Value", "type": "string"},
+        {"col": "C", "name": "Description", "type": "string"}
+      ]
+    }
+  },
+
+  "lookups": {
+    "Organisation_List": ["NATO STO", "NATO DIANA", "NATO SPS", "EDA", "European Commission", "rescEU / EU Civil Protection", "OPCW", "IAEA", "DARPA", "DTRA", "BARDA", "ARPA-H", "JPEO-CBRND", "US DOE National Lab", "US Federal — Other", "DSTL", "DRDC", "DGA", "Fraunhofer INT", "TNO", "DSTG", "AMED", "National Government — Other", "Other"],
+    "Programme_List": ["STO CPoW", "DIANA Challenge Programme", "NATO SPS Programme", "EDA R&T", "EDA Cat B", "Horizon Europe", "European Defence Fund (EDF)", "PADR / EDIDP", "rescEU", "OPCW Capacity Building", "OPCW ChemTech / ICA", "IAEA CRP", "IAEA Technical Cooperation", "DARPA Programme", "BARDA DRIVe / MCM", "ARPA-H Programme", "JPEO-CBRND OTA", "DSTL Programme", "DRDC Programme", "AMED Programme", "National Defence R&D", "Other"],
+    "Status_List": ["Planned", "Open Call", "Selected", "Ongoing", "Phase 1", "Phase 2", "Completed", "Archived", "Suspended"],
+    "CBRN_Domain_List": ["Chemical", "Biological", "Radiological", "Nuclear", "Multi-CBRN", "Enabling"],
+    "Theme_List": ["Detection", "Identification", "Monitoring", "Decontamination", "Medical countermeasures", "Biosurveillance", "Forensics", "Consequence management", "Modelling & simulation", "AI / decision support", "Training / exercise", "Interoperability", "Resilience", "Protective equipment"],
+    "Capability_Family_List": ["Detection", "Identification", "Monitoring", "Decontamination", "Medical countermeasures", "Biosurveillance", "Forensics", "Decision support", "Reachback", "Training / exercises", "Interoperability", "Consequence management", "Preparedness / stockpiling"],
+    "Supported_Capability_List": ["CBRN detection and identification", "Biological surveillance and early warning", "Radiological incident assessment", "Nuclear consequence management support", "Deployable decontamination support", "CBRN medical countermeasure readiness", "CBRN decision support and reachback", "Interoperable CBRN reporting", "CBRN training and exercise capability", "Preparedness and stockpiling support"],
+    "DOTMLPFI_List": {
+      "letters": {"D": "Doctrine", "O": "Organization", "T": "Training", "M": "Materiel", "L": "Leadership and Education", "P": "Personnel", "F": "Facilities", "I": "Interoperability"},
+      "example_combinations": ["D,O,T,M,L,P,F,I", "M,T,I", "D,T,M,I"]
+    },
+    "Funding_Model_List": ["Grant", "In-kind", "Contract", "Co-funded", "Mixed", "Unknown"],
+    "Participant_Type_List": ["Ministry / government", "Military unit", "NATO body", "EU body", "Industry", "SME", "University", "Research institute", "Laboratory", "Hospital / medical", "NGO", "Other"],
+    "Role_List": ["Coordinator", "Lead nation", "Beneficiary", "Contractor", "Performer", "End-user", "Test centre", "Accelerator", "Observer", "Sponsor"],
+    "Classification_List": ["Public", "Internal", "Restricted", "Confidential"],
+    "Operational_Domain_List": ["Military", "Civil protection", "Public health", "Border security", "Maritime", "Cross-domain"],
+    "Capability_Stage_List": ["Concept", "Research", "Prototype", "Validation", "Demonstration", "Deployment support"],
+    "Project_Type_List": ["Research", "Technology development", "Demonstration", "Accelerator", "Capability development", "Standardisation", "Exercise / training", "Stockpile / preparedness", "Policy / coordination"],
+    "Record_Type_List": ["Source document", "Output", "Publication", "Event", "Press release", "Factsheet", "Project page"],
+    "Document_or_Output_Type_List": ["Project page", "Call text", "Grant record", "Report", "Publication", "Dataset", "Prototype", "Workshop", "Exercise", "Field trial", "Standard", "Press release"],
+    "Support_Role_List": ["Primary", "Secondary", "Enabling", "Indirect"],
+    "Support_Type_List": ["Develops", "Demonstrates", "Validates", "Funds", "Enables", "Standardises", "Exercises", "Supports adoption"],
+    "Relevance_Level_List": ["Primary", "Significant", "Minor", "Not applicable"],
+    "YesNo_List": ["Yes", "No"]
+  },
+
+  "agent_workflow": {
+    "ingestion_order": [
+      "1. Identify candidate project from source (OSINT: CORDIS, STO, DIANA, EDA, rescEU, programme pages).",
+      "2. Allocate next Record_ID (CBRN-####).",
+      "3. Fill all MANDATORY (blue) columns first: Record_ID, Project_Title, Organisation, Programme, Project_Summary, CBRN_Domain_Primary, Supported_Capability_Primary, Status, Lead_Organisation/Country, Last_Validated_Date.",
+      "4. Add primary source record to Documents_Outputs (DOC-####) with Record_Type='Source document' and all 11 fields filled.",
+      "5. Fill RECOMMENDED (green) columns: Acronym, Subprogramme_or_Scheme, Project_Type, Objective, Theme_1, DOTMLPFI_Relevance, Start_Date, End_Date, Funding_Model, Operational_Domain, Classification_Level, Public_Visibility, Website_or_Source_URL.",
+      "6. Fill OPTIONAL (grey) columns only if data is easily available: CBRN_Domain_Secondary, Theme_2, Supported_Capability_Secondary, Funding_Amount, Other_Participants_Short, Notes.",
+      "7. Add supplementary Documents_Outputs rows for publications, factsheets, events, project pages (one row each).",
+      "8. Set Last_Validated_Date = today on every row you touch."
+    ],
+    "validation_checks": [
+      "Record_ID is unique and matches CBRN-#### pattern.",
+      "All mandatory columns non-empty.",
+      "Every enum field value exists in its lookup list (case-sensitive).",
+      "CBRN_Domain_Primary != CBRN_Domain_Secondary.",
+      "Supported_Capability_Primary != Supported_Capability_Secondary.",
+      "Start_Date <= End_Date.",
+      "Last_Validated_Date <= today (not in the future).",
+      "Website_or_Source_URL is a resolvable https URL.",
+      "At least one Documents_Outputs row exists per Projects_Register row, and its Project_Record_ID matches.",
+      "DOTMLPFI_Relevance contains only letters from {D,O,T,M,L,P,F,I} separated by commas without spaces."
+    ],
+    "mapping_heuristics": {
+      "Organisation_to_Programme": {
+        "NATO STO": "STO CPoW",
+        "NATO DIANA": "DIANA Challenge Programme",
+        "NATO SPS": "NATO SPS Programme",
+        "EDA": "EDA R&T or EDA Cat B",
+        "European Commission": "Horizon Europe or European Defence Fund (EDF) or PADR / EDIDP",
+        "rescEU / EU Civil Protection": "rescEU",
+        "OPCW": "OPCW Capacity Building or OPCW ChemTech / ICA",
+        "IAEA": "IAEA CRP or IAEA Technical Cooperation",
+        "DARPA": "DARPA Programme",
+        "BARDA": "BARDA DRIVe / MCM",
+        "ARPA-H": "ARPA-H Programme",
+        "JPEO-CBRND": "JPEO-CBRND OTA",
+        "DSTL": "DSTL Programme",
+        "DRDC": "DRDC Programme",
+        "AMED": "AMED Programme",
+        "DGA": "National Defence R&D",
+        "Fraunhofer INT": "National Defence R&D",
+        "TNO": "National Defence R&D",
+        "DSTG": "National Defence R&D",
+        "DTRA": "National Defence R&D",
+        "US DOE National Lab": "National Defence R&D",
+        "US Federal — Other": "National Defence R&D",
+        "National Government — Other": "National Defence R&D"
+      },
+      "Funding_Model_defaults": {
+        "STO CPoW": "In-kind",
+        "Horizon Europe": "Grant",
+        "European Defence Fund (EDF)": "Co-funded",
+        "PADR / EDIDP": "Co-funded",
+        "EDA Cat B": "Co-funded",
+        "EDA R&T": "Co-funded",
+        "DIANA Challenge Programme": "Contract",
+        "NATO SPS Programme": "Grant",
+        "rescEU": "Grant",
+        "OPCW Capacity Building": "Grant",
+        "OPCW ChemTech / ICA": "Grant",
+        "IAEA CRP": "Grant",
+        "IAEA Technical Cooperation": "Grant",
+        "DARPA Programme": "Contract",
+        "BARDA DRIVe / MCM": "Contract",
+        "ARPA-H Programme": "Contract",
+        "JPEO-CBRND OTA": "Contract",
+        "DSTL Programme": "Contract",
+        "DRDC Programme": "In-kind",
+        "AMED Programme": "Grant",
+        "National Defence R&D": "In-kind"
+      },
+      "Theme_to_Supported_Capability": {
+        "Detection": "CBRN detection and identification",
+        "Identification": "CBRN detection and identification",
+        "Biosurveillance": "Biological surveillance and early warning",
+        "Decontamination": "Deployable decontamination support",
+        "Medical countermeasures": "CBRN medical countermeasure readiness",
+        "AI / decision support": "CBRN decision support and reachback",
+        "Interoperability": "Interoperable CBRN reporting",
+        "Training / exercise": "CBRN training and exercise capability",
+        "Consequence management": "Nuclear consequence management support or Radiological incident assessment (domain-dependent)"
+      }
+    }
+  }
+}

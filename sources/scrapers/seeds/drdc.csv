@@ -1,0 +1,7 @@
+url,note
+# DRDC project URLs (CDN throws HTTP/2 stream errors on unattended GET).
+# One per line, # comments OK.  Format: <url>,<short human note>
+# Find programs at https://www.canada.ca/en/defence-research-development.html
+# (use a real browser to navigate).
+# Until populated, the drdc scraper will report "empty seed file" and
+# contribute zero records — this is expected, not a build failure.

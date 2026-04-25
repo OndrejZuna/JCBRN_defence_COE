@@ -1,0 +1,5 @@
+url,note
+# DARPA program URLs the keyword filter would miss. One per line, # comments OK.
+# Find programs at https://www.darpa.mil/research/programs (click any tile for the URL).
+# Examples:
+# https://www.darpa.mil/research/programs/pals-persistent-aquatic-living-sensors,DARPA biothreat-relevant marine sensing

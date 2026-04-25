@@ -1,0 +1,43 @@
+{
+  "$comment": "Countries whose involvement triggers a Phase 9 bias-gate block. Match is case-insensitive whole-word against Lead_Organisation/Country and Other_Participants_Short. Edit aliases to add common name variants.",
+  "countries": [
+    {
+      "name": "DPRK",
+      "aliases": [
+        "DPRK",
+        "North Korea",
+        "Democratic People's Republic of Korea",
+        "Korea, North",
+        "Korea (North)"
+      ]
+    },
+    {
+      "name": "Iran",
+      "aliases": [
+        "Iran",
+        "Islamic Republic of Iran"
+      ]
+    },
+    {
+      "name": "Russia",
+      "aliases": [
+        "Russia",
+        "Russian Federation"
+      ]
+    },
+    {
+      "name": "Belarus",
+      "aliases": [
+        "Belarus",
+        "Republic of Belarus"
+      ]
+    },
+    {
+      "name": "Syria",
+      "aliases": [
+        "Syria",
+        "Syrian Arab Republic"
+      ]
+    }
+  ]
+}

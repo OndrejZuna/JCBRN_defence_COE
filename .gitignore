@@ -1,0 +1,30 @@
+# Secrets
+.env
+.env.*
+!.env.example
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+
+# Per-run staging (wiped each run, regenerable)
+raw_data/
+
+# Per-run outputs — keep the template fallback only
+outputs/CBRN_research_and_development_DB_*.xlsx
+outputs/*_review.xlsx
+outputs/*_bias_blocked.xlsx
+
+# Hidden archive of legacy / historical artefacts (large, regenerable)
+.archive/
+
+# Office lock files
+~$*
+
+# OS / editor
+.DS_Store
+.vscode/
+.idea/
